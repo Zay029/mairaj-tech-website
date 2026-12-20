@@ -1,0 +1,22 @@
+{
+  "_comment": "Edit these values, then run: python3 build.py   (or SITE_URL=https://yourdomain.com python3 build.py)",
+  "site_url": "https://YOUR-DOMAIN.com",
+  "brand": "Mairaj Tech",
+  "legal_name": "Mairaj Tech Software House",
+  "phone_display": "0321-6161861",
+  "phone_e164": "+923216161861",
+  "whatsapp_number": "923216161861",
+  "country": "Pakistan",
+  "published": "2026-12-17",
+  "google_site_verification": "",
+  "bing_site_verification": "",
+  "social": { "facebook": "", "instagram": "", "linkedin": "", "youtube": "" },
+  "author": {
+    "type": "Organization",
+    "name": "Mairaj Tech Team",
+    "job_title": "Software house",
+    "bio": "This page was written and reviewed by the Mairaj Tech team, a software house that designs and builds custom software, websites, mobile apps and ERP systems for businesses.",
+    "url": "",
+    "same_as": []
+  }
+}

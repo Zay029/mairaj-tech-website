@@ -1,0 +1,15 @@
+# Mairaj Tech
+
+> Mairaj Tech is a software house in Pakistan that designs and builds custom software, websites, mobile applications and ERP systems, with a focus on apparel, garment, leather, textile and industrial machinery businesses.
+
+## Services
+- [Software Development](https://YOUR-DOMAIN.com/services/software-development/): Custom business software built around your workflows, teams and goals.
+- [Web Development](https://YOUR-DOMAIN.com/services/web-development/): Fast, responsive and engaging websites that make your brand stand out.
+- [Mobile Applications](https://YOUR-DOMAIN.com/services/mobile-app-development/): User-friendly mobile experiences that keep your services within reach.
+- [ERP Solutions](https://YOUR-DOMAIN.com/services/erp-solutions/): Connected systems for inventory, accounts, HR, operations and reporting.
+
+## Company
+- [About Mairaj Tech](https://YOUR-DOMAIN.com/about/): Who we are and how we work
+- [Machine Management ERP case study](https://YOUR-DOMAIN.com/portfolio/machine-management-erp/): ERP for sewing machine, apparel and manufacturing operations
+- [Industries we support](https://YOUR-DOMAIN.com/industries/): Apparel and garments, leather and gloves, sportswear and textiles, industrial machinery
+- [Contact](https://YOUR-DOMAIN.com/contact/): Phone 0321-6161861 and WhatsApp
