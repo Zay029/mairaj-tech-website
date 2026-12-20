@@ -7,6 +7,14 @@
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
 
+function closeMenu() {
+  if (nav) nav.classList.remove('open');
+
+  if (menuButton) {
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
+}
+
 if (menuButton && nav) {
   menuButton.addEventListener('click', () => {
     const opened = nav.classList.toggle('open');
@@ -29,7 +37,7 @@ if (themeButton) {
 }
 
 // ==========================================
-// 3. DYNAMIC COPYRIGHT YEAR
+// 3. COPYRIGHT YEAR
 // ==========================================
 const yearElement = document.getElementById('year');
 
@@ -38,66 +46,75 @@ if (yearElement) {
 }
 
 // ==========================================
-// 4. HOME, LOGO AND SMOOTH NAVIGATION
+// 4. HOME AND INTERNAL NAVIGATION
 // ==========================================
-document.querySelectorAll('a[href]').forEach(link => {
-  link.addEventListener('click', event => {
-    const href = link.getAttribute('href');
+document.addEventListener('click', function (event) {
+  const link = event.target.closest('a[href]');
 
-    if (!href) return;
+  if (!link) return;
 
-    // Home, logo and Back to Top navigation
-    const isHomeLink = [
-      '#top',
-      'index.html#top',
-      '/#top'
-    ].includes(href);
+  const href = link.getAttribute('href');
 
-    if (isHomeLink) {
+  if (!href || href.startsWith('javascript:')) return;
+
+  let destination;
+
+  try {
+    destination = new URL(href, window.location.href);
+  } catch {
+    return;
+  }
+
+  // Handle Home, header logo, footer logo and Back to Top
+  const isTopLink =
+    destination.hash === '#top' &&
+    (
+      destination.pathname === window.location.pathname ||
+      (
+        ['/','/index.html'].includes(destination.pathname) &&
+        ['/','/index.html'].includes(window.location.pathname)
+      )
+    );
+
+  if (isTopLink) {
+    event.preventDefault();
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'smooth'
+    });
+
+    closeMenu();
+
+    if (window.location.hash !== '#top') {
+      history.replaceState(null, '', '#top');
+    }
+
+    return;
+  }
+
+  // Handle other internal section links
+  const isSamePage =
+    destination.origin === window.location.origin &&
+    destination.pathname === window.location.pathname;
+
+  if (isSamePage && destination.hash) {
+    const target = document.getElementById(
+      decodeURIComponent(destination.hash.substring(1))
+    );
+
+    if (target) {
       event.preventDefault();
 
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'smooth'
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
       });
 
-      // Close mobile menu
-      if (nav) nav.classList.remove('open');
-
-      if (menuButton) {
-        menuButton.setAttribute('aria-expanded', 'false');
-      }
-
-      // Update URL without reloading
-      if (window.location.hash !== '#top') {
-        history.replaceState(null, '', '#top');
-      }
-
-      return;
+      closeMenu();
     }
-
-    // Smooth scrolling for other page sections
-    if (href.startsWith('#') && href.length > 1) {
-      const target = document.getElementById(href.slice(1));
-
-      if (target) {
-        event.preventDefault();
-
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-
-        // Close mobile navigation after selection
-        if (nav) nav.classList.remove('open');
-
-        if (menuButton) {
-          menuButton.setAttribute('aria-expanded', 'false');
-        }
-      }
-    }
-  });
+  }
 });
 
 // ==========================================
@@ -110,7 +127,7 @@ document.querySelectorAll('a[href]').forEach(link => {
 
   const started = performance.now();
 
-  const removeLoader = () => {
+  function removeLoader() {
     if (!loader.isConnected) return;
 
     loader.classList.add('is-done');
@@ -118,16 +135,16 @@ document.querySelectorAll('a[href]').forEach(link => {
     setTimeout(() => {
       if (loader.isConnected) loader.remove();
     }, 900);
-  };
+  }
 
-  const finish = () => {
+  function finish() {
     const remaining = Math.max(
       0,
       2300 - (performance.now() - started)
     );
 
     setTimeout(removeLoader, remaining);
-  };
+  }
 
   if (document.readyState === 'complete') {
     finish();
@@ -135,7 +152,6 @@ document.querySelectorAll('a[href]').forEach(link => {
     window.addEventListener('load', finish, { once: true });
   }
 
-  // Safety timeout
   setTimeout(removeLoader, 6000);
 })();
 
